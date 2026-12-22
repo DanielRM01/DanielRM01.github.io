@@ -1,49 +1,186 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daniel Rohde Markvardsen</title>
+  <meta name="description" content="Personal homepage of Daniel Rohde Markvardsen: projects, work and things made by hand.">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
 </head>
-
-<!-- Link to CSS file -->
-\<link rel="stylesheet" href="style.css">
-
 <body>
 
-<!-- Kindly stolen from mortenhannemose.github.io-->
+<!--
+  HOW TO ADD AN ENTRY
+  Copy one <li>...</li> block, put a thumbnail in images/ (180 x 150 px works well),
+  and change the text. Newest entries go first.
+
+  <li>
+    <img src="images/my-thumbnail.jpg" alt="" width="72" height="60">
+    <p><a href="https://example.com">Title</a>, 2026. One or two sentences about it.</p>
+  </li>
+
+  Entries with class="todo" are placeholders: replace or delete them before publishing.
+-->
+
 <header>
-    <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse text-right" id="navbarNav"> <ul class="navbar-nav ml-auto flex-nowrap"> <li class="nav-item active"> 
-        <a class="nav-link" href="/">about <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> 
-        <a class="nav-link" href="/work/">work</a> </li> <li class="nav-item "> 
-        <a class="nav-link" href="/art/">art </a> </li> <li class="nav-item"> 
-        <a class="nav-link" href="/training/">training </a> </li> <li class="nav-item">
+  <div>
+    <h1>Daniel Rohde Markvardsen</h1>
+    <p>I am a master's student in Human-Centered Artificial Intelligence at the Technical University of Denmark (DTU). I have a bachelor's degree in Data Science from Aarhus University, with an exchange semester at the University of Hong Kong, and I began at university with a semester of medicine in Copenhagen.</p>
+    <p>I am interested in geometric data analysis and visual computing: using the shape and structure of data to understand it. Specifically I desire to work with computation, and to build tools that help researchers and industry map and understand the structure of the brain. Hopefully more work to share on that in the near future. Outside of that, I enjoy using my hands whether that be doing art, woodworking or cooking and doing various sports of interest.</p>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#work">Work</a>
+      <a href="#education">Education</a>
+      <a href="#handmade">Made by hand</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="portrait">
+    <img src="images/portrait-web.jpg" alt="Daniel in a cap and knitted sweater at Nyhavn in Copenhagen" width="184" height="208">
+    <p><a href="cv.pdf">CV (PDF)</a></p>
+  </div>
 </header>
 
-    <!-- Heading and paragraph -->
-    <h1>
-        <b>Daniel</b> Rohde Markvardsen 
-    </h1>
+<main>
+  <section id="projects">
+    <h2>Projects</h2>
+    <ul>
+      <li>
+        <img src="images/creature-thumb.png" alt="" width="72" height="60">
+        <p><a href="evolving-creatures.html">Evolving Virtual Creatures</a>, 2026. Filippo Marcatili and I rebuilt Karl Sims' 1994 experiment in the Godot game engine. Each creature's body and brain grow from its genes, and the ones that move furthest get to reproduce. We added a gene that grows mirrored pairs of limbs. On land, it raised the average best distance from 17.4 to 28.3 metres. In water it made no clear difference.</p>
+      </li>
+      <li>
+        <img src="images/engine-life.svg" alt="" width="72" height="60">
+        <p><a href="jet-engines.html">Predicting the remaining life of jet engines</a>, 2026. My bachelor project at Aarhus University. I compared recurrent (LSTM) and convolutional (TCN) neural networks on NASA's simulated C-MAPSS engine data. Normalising the sensors by operating condition improved both models, which shows how much careful preprocessing can matter.</p>
+      </li>
+      <li>
+        <img src="images/toucan.jpg" alt="" width="72" height="60">
+        <p><em>Steering image generation</em>, 2025. Final project in deep learning at the University of Hong Kong. I tested how samplers, step counts and guidance change the output of Stable Diffusion, and used ControlNet to guide it with edges and body poses. The toucan in armour is one result.</p>
+      </li>
+      <li>
+        <img src="images/bone-scan.png" alt="" width="72" height="60">
+        <p><em>Spatial patterns in bone</em>, 2025. A data project at Aarhus University with a fellow student. We looked for tissue types and spatial structure in X-ray scans of cow bone, using clustering, spatial statistics and a denoising autoencoder.</p>
+      </li>
+      <li>
+        <img src="images/digit.svg" alt="" width="72" height="60">
+        <p><em>Handwritten digits from scratch</em>, 2024. A small neural network that reads MNIST digits, with the linear algebra and training loop written in plain Python. It reached 85–90% accuracy.</p>
+      </li>
+    </ul>
+  </section>
 
-    <p>
-        Who am I?
-    </p>
+  <section id="work">
+    <h2>Work</h2>
+    <ul>
+      <li>
+        <img src="images/matrix.svg" alt="" width="72" height="60">
+        <p><em>Instructor, Numerical Linear Algebra</em>, 2026. Department of Mathematics, Aarhus University.</p>
+      </li>
+      <li>
+        <img src="images/mentor.svg" alt="" width="72" height="60">
+        <p><em>Mentor</em>, 2024–2025. Part-time at the Department of Mathematics, Aarhus University.</p>
+      </li>
+      <li>
+        <img src="images/earlier.svg" alt="" width="72" height="60">
+        <p><em>Earlier jobs</em>, 2016–2023. Receptionist at Go Hotels, area manager at Investering og Studiebolig, and checkout supervisor at Plantorama. I also did my military service in Rønne in 2021.</p>
+      </li>
+    </ul>
+  </section>
 
-    <hr>
-    
-    <h2>This is heading 2</h2>
-    
-    <p>This is some other text.</p>
+  <section id="education">
+    <h2>Education</h2>
+    <ul>
+      <li>
+        <img class="logo" src="images/logos/dtu.png" alt="" width="72" height="60">
+        <p><em>MSc, Human-Centered Artificial Intelligence</em>, 2026–2028 (expected). Technical University of Denmark (DTU).</p>
+      </li>
+      <li>
+        <img class="logo" src="images/logos/au.png" alt="" width="72" height="60">
+        <p><em>BSc, Data Science</em>, 2023–2026. Aarhus University.</p>
+      </li>
+      <li>
+        <img class="logo" src="images/logos/hku.png" alt="" width="72" height="60">
+        <p><em>Exchange semester</em>, autumn 2025. The University of Hong Kong. Quantum algorithms, computer graphics, deep learning for computer vision, object-oriented programming, and engineering management.</p>
+      </li>
+      <li>
+        <img class="logo" src="images/logos/ku.png" alt="" width="72" height="60">
+        <p><em>Medicine, first semester</em>, 2022–2023. University of Copenhagen.</p>
+      </li>
+    </ul>
+  </section>
 
+  <section id="handmade">
+    <h2>Made by hand</h2>
 
-    <!-- Link repository (Just for testing for now)-->
-    <!-- a href="https://www.notion.so/Daniel-09da12c42a494aa7985a718905d87ac2">This is a link to my personal Notion
-    </a> -->
+    <h3>Drawings</h3>
+    <p>Scribbles from my life, mostly in ink. More on <a href="https://www.instagram.com/m.a.rkvardsen/">Instagram</a>.</p>
+    <div class="gallery">
+      <figure>
+        <img src="images/art/birds.jpg" alt="Coloured drawing of an eagle in a crown and purple cloak, perched on a branch" width="366" height="384" loading="lazy">
+        <figcaption>Birds, 2025</figcaption>
+      </figure>
+      <figure>
+        <img src="images/art/tiger-madness.jpg" alt="Ink drawing of a roaring tiger surrounded by big cats and other beasts" width="366" height="384" loading="lazy">
+        <figcaption>Tiger madness, 2024</figcaption>
+      </figure>
+      <figure>
+        <img src="images/art/ink-drop-dragon.jpg" alt="Ink drawing of a scaled dragon coiling around a feather" width="366" height="384" loading="lazy">
+        <figcaption>Ink drop &amp; dragon, 2024</figcaption>
+      </figure>
+      <figure>
+        <img src="images/art/boars-dragon.jpg" alt="Ink drawing of tusked boars and a dragon, partly coloured" width="366" height="384" loading="lazy">
+        <figcaption>Boars &amp; dragon, 2024</figcaption>
+      </figure>
+      <figure>
+        <img src="images/art/gryphons.jpg" alt="Ink drawing crowded with gryphons and birds" width="366" height="384" loading="lazy">
+        <figcaption>Gryphons, 2024</figcaption>
+      </figure>
+      <figure>
+        <img src="images/art/living-room.jpg" alt="Line drawing of a potted monstera plant" width="366" height="384" loading="lazy">
+        <figcaption>Living room, 2024</figcaption>
+      </figure>
+      <figure class="full">
+        <img src="images/art/bottles.jpg" alt="Five sauce bottles and jars with hand-painted labels in white on black" width="1640" height="923" loading="lazy">
+      </figure>
+    </div>
 
-    <br>
+    <h3>Woodworking</h3>
+    <p>In 2026 I built a bed frame, a plant stand and a headboard for the bed.</p>
+    <div class="gallery">
+      <figure>
+        <img src="images/woodworking/drilling.jpg" alt="Plywood board held in a clamp with drilled holes and a pile of sawdust" width="732" height="768" loading="lazy">
+        <figcaption>Drilling the bed frame, June 2026</figcaption>
+      </figure>
+      <figure>
+        <img src="images/woodworking/bed-frame.jpg" alt="Wooden bed frame with slats lengthwise, lit by a small lamp" width="732" height="768" loading="lazy">
+        <figcaption>The finished frame, June 2026</figcaption>
+      </figure>
+      <figure>
+        <img src="images/woodworking/plant-stand.jpg" alt="Tall narrow wooden corner stand holding a teapot and a climbing plant" width="732" height="768" loading="lazy">
+        <figcaption>Plant stand, July 2026</figcaption>
+      </figure>
+      <figure>
+        <img src="images/woodworking/sketch.jpg" alt="Red pen sketch of a headboard with measurements" width="732" height="768" loading="lazy">
+        <figcaption>Sketch for a headboard, November 2026</figcaption>
+      </figure>
+      <figure>
+        <img src="images/woodworking/workbench.jpg" alt="Workbench with cut pieces of wood, a square and a notebook" width="732" height="768" loading="lazy">
+        <figcaption>Cutting the parts, November 2026</figcaption>
+      </figure>
+      <figure>
+        <img src="images/woodworking/headboard.jpg" alt="Wooden headboard mounted on the bed frame in front of a bay window" width="732" height="768" loading="lazy">
+        <figcaption>The headboard in place, November 2026</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
 
-    <!-- Image template-->
-    <!-- <img title="I'm an image" src="marathon_dad.jpg" width="204" height="142"> -->
+<footer id="contact">
+  <h2>Contact</h2>
+  <p><a href="https://github.com/DanielRM01">GitHub</a>, <a href="https://www.linkedin.com/in/daniel-markvardsen-18051b193/">LinkedIn</a>, <a href="mailto:daniel@markvardsen.net">daniel@markvardsen.net</a></p>
+  <p class="small">© 2026 Daniel Rohde Markvardsen</p>
+</footer>
 
 </body>
 </html>

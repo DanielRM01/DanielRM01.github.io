@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evolving Virtual Creatures - Daniel Rohde Markvardsen</title>
+  <meta name="description" content="Virtual creatures that evolve to walk and swim, and what happens when one gene makes their limbs symmetric.">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="project">
+
+<main>
+  <h1>Evolving Virtual Creatures</h1>
+  <p class="byline">Daniel Rohde Markvardsen and Filippo Marcatili, 2026. Course project, Technical University of Denmark (DTU).</p>
+
+  <p>In 1994, Karl Sims showed that block creatures in a simulated world can evolve to walk and swim. Nobody designs them: they mutate, compete and pass on their genes. He needed a supercomputer. We rebuilt the experiment in the Godot game engine, where it runs on an ordinary laptop.</p>
+
+  <p>Our creatures rarely became symmetric, although most animals that walk have matching pairs of legs. So we added one small gene that grows a limb together with its mirror image, and compared evolution with and without it.</p>
+
+  <h2>On land</h2>
+  <p><strong>The symmetric gene clearly helped.</strong> The best creatures travelled 28.3 metres on average, against 17.4 metres without the gene. They were ahead in all five runs, and four of the five winners had grown at least one mirrored pair of limbs.</p>
+
+  <figure class="wide">
+    <video src="videos/creatures-land.mp4" poster="images/creatures/land.jpg" width="960" height="540" controls muted loop playsinline preload="metadata" aria-label="Block creatures walking on a checkered floor, without the symmetric gene on the left and with it on the right"></video>
+    <figcaption>The best creature from each of five runs. Left: no symmetry. Right: with the symmetric gene.</figcaption>
+  </figure>
+
+  <h2>In water</h2>
+  <p><strong>Here it made no clear difference.</strong> The average was 9.9 metres with the gene and 10.9 metres without it. Only two of the five winners had grown mirrored limbs. That may fit with nature, where many animals swim by waving the body or tail and not with paired legs.</p>
+
+  <figure class="wide">
+    <video src="videos/creatures-water.mp4" poster="images/creatures/water.jpg" width="960" height="540" controls muted loop playsinline preload="metadata" aria-label="Block creatures swimming under water, without the symmetric gene on the left and with it on the right"></video>
+    <figcaption>The best creature from each of five runs. Left: no symmetry. Right: with the symmetric gene.</figcaption>
+  </figure>
+
+  <h2>The symmetric gene</h2>
+  <p>In Sims' original version, a pair of limbs needs two separate genes that happen to match. When one of them mutates, the pair drifts apart (a). Our gene describes both limbs at once, so they always change together and move as mirror images (b). Evolution can also switch the gene off.</p>
+
+  <figure class="wide">
+    <img src="images/creatures/gene.png" alt="Diagram. In a, two separate genes give two limbs of different size that are not mirrored. In b, one gene with a symmetry flag gives two mirrored limbs that move in sync." width="1159" height="363" loading="lazy">
+    <figcaption>Sims' version (a) and our symmetric gene (b)</figcaption>
+  </figure>
+
+  <h2>How evolution works here</h2>
+  <p>Each creature grows from a small graph of genes and gets ten seconds to move as far as it can. The best fifth survive and have offspring, whose genes are mutated or mixed. We ran this for 100 generations of 300 creatures.</p>
+
+  <figure class="wide">
+    <img src="images/creatures/loop.png" alt="Diagram of the loop: genes develop into a body, the body is simulated on land or in water, distance is measured, the best fifth survive and reproduce." width="1640" height="744" loading="lazy">
+    <figcaption>The evolutionary loop</figcaption>
+  </figure>
+
+  <figure class="wide">
+    <img src="images/creatures/results.png" alt="Two line charts of best distance per generation. On land the line with symmetry rises well above the line without. In water the two lines stay close." width="1150" height="621" loading="lazy">
+    <figcaption>Best distance in each generation. Lines show the average of five runs, and the shaded bands run from the worst to the best run.</figcaption>
+  </figure>
+
+  <h2>Code</h2>
+  <p><a href="https://github.com/DanielRM01/EvolvingCreatures">EvolvingCreatures on GitHub</a><br>
+  Run your own evolution, follow it live, and save or replay the creatures.</p>
+  <p>Inspired by: <a href="https://www.karlsims.com/evolved-virtual-creatures.html">Evolved Virtual Creatures</a>, Karl Sims, 1994.</p>
+</main>
+
+<footer>
+  <p><a href="index.html#projects">Back to other projects</a></p>
+  <p class="small">© 2026 Daniel Rohde Markvardsen and Filippo Marcatili</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predicting the remaining life of jet engines - Daniel Rohde Markvardsen</title>
+  <meta name="description" content="Main findings from Daniel Rohde Markvardsen's bachelor project on predicting how long a jet engine has left before it fails.">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="project">
+
+<main>
+  <h1>Predicting the remaining life of jet engines</h1>
+  <p class="byline">Daniel Rohde Markvardsen, 2026. Bachelor project, Aarhus University.</p>
+
+  <div class="figures">
+    <figure>
+      <img src="images/jet-engines/before.png" alt="Plot of one pressure sensor for all engines. The lines jump between high and low values and no trend is visible." width="923" height="390">
+      <figcaption>Before: one pressure sensor, all flights scaled together</figcaption>
+    </figure>
+    <figure>
+      <img src="images/jet-engines/after.png" alt="The same sensor after scaling by flight condition. Most lines now rise clearly as the engines wear out." width="923" height="390">
+      <figcaption>After: the same sensor, scaled by flight condition</figcaption>
+    </figure>
+  </div>
+
+  <p>If you know how many flights an engine has left, you can repair it before it fails. In this project I trained neural networks to estimate that number from sensor readings. The data is C-MAPSS, a public benchmark from NASA with simulated engines that run until they break.</p>
+
+  <p>I asked two questions. Does a recurrent network (LSTM) or a convolutional one (TCN) do the job better? And does it help to scale the sensor readings separately for each flight condition, such as altitude and speed?</p>
+
+  <h2>Main findings</h2>
+
+  <p><strong>Preparing the data well helped both models.</strong> An engine's sensors read differently at cruising altitude than near the ground, and that hides the slow signs of wear. I grouped the flights into their six operating conditions and scaled each group on its own. The error fell in every case.</p>
+
+  <div class="scroll">
+    <table>
+      <caption>Change when scaling by flight condition (lower is better)</caption>
+      <thead>
+        <tr><th scope="col">Dataset</th><th scope="col">Model</th><th scope="col">Typical error (RMSE)</th><th scope="col">NASA score</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>FD002</td><td>LSTM</td><td>31.4 to 28.1 (−11%)</td><td>38,259 to 30,225 (−21%)</td></tr>
+        <tr><td>FD002</td><td>TCN</td><td>31.1 to 28.3 (−9%)</td><td>31,986 to 10,340 (−68%)</td></tr>
+        <tr><td>FD004</td><td>LSTM</td><td>32.1 to 28.2 (−12%)</td><td>9,690 to 6,673 (−31%)</td></tr>
+        <tr><td>FD004</td><td>TCN</td><td>32.6 to 29.6 (−9%)</td><td>11,145 to 6,065 (−46%)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>The NASA score punishes late warnings harder than early ones, because overestimating an engine's life is the dangerous mistake.</p>
+
+  <p><strong>The smaller model kept up.</strong> The two network types had similar typical errors. On FD002, the TCN scored better than an LSTM that was about nine times larger and had been tuned over 150 training runs. The tuned LSTM scored better on FD003 and FD004.</p>
+
+  <p><strong>Changing flight conditions are the hard part.</strong> Datasets with six operating conditions were much harder to predict than those with one. Adding a second type of fault mattered far less.</p>
+
+  <figure class="single">
+    <img src="images/jet-engines/prediction.png" alt="Predicted and true remaining life for one engine. All three models follow the true line down as the engine nears failure." width="958" height="658" loading="lazy">
+    <figcaption>One test engine: the models' estimates close in on the true remaining useful life (RUL, dashed) as it nears failure</figcaption>
+  </figure>
+
+  <p>Each model was trained only once per dataset, so small differences between the models should be read with care.</p>
+
+  <h2>Paper</h2>
+  <p><a href="bachelor-project.pdf">Recurrent and Convolutional Models for Remaining Useful Life (RUL) Estimation and The Role of Operating-Condition-Aware Normalisation on C-MAPSS dataset</a><br>
+  D. R. Markvardsen, Aarhus University, June 2026. PDF, 36 pages.</p>
+  <p>Supervisor: Naveed Ur Rehman</p>
+</main>
+
+<footer>
+  <p><a href="index.html#projects">Back to other projects</a></p>
+  <p class="small">© 2026 Daniel Rohde Markvardsen</p>
+</footer>
+
+</body>
+</html>
